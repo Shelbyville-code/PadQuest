@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">PadQuest</string>
+    <string name="house_image" translatable="false">\@string/house_image</string>
+</resources>
