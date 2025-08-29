@@ -10,6 +10,7 @@ const val ROUT_AIRBNB = "airbnb"
 const val ROUT_AGENTS = "agents"
 const val ROUT_PAYMENT = "payment"
 const val ROUT_LANDING = "landing"
+const val ROUT_MOVING = "moving"
 
 //Auth
 const val ROUT_REGISTER= "register"

@@ -2,30 +2,12 @@ package com.vincent.padquest.ui.screens.lease
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,67 +22,61 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.vincent.padquest.R
-import com.vincent.padquest.ui.navigation.ROUT_AIRBNB
-import com.vincent.padquest.ui.navigation.ROUT_BUY
-import com.vincent.padquest.ui.navigation.ROUT_HOME
-import com.vincent.padquest.ui.navigation.ROUT_LEASE
-import com.vincent.padquest.ui.navigation.ROUT_RENT
 
-
-// Reusing the Property data class
+// -------------------- Data --------------------
 data class Property(
     val id: Int,
-    val imageUrl: Int, // Assumed R.drawable.property_image_name
+    val imageUrl: Int,
     val title: String,
     val price: String,
     val location: String,
     val description: String
 )
 
+// -------------------- Lease Screen --------------------
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LeaseScreen(navController: NavController) {
 
-    // Mock data for properties available for lease
     val leaseProperties = listOf(
         Property(
             1,
-            R.drawable.house7, // Placeholder image
+            R.drawable.house7,
             "Modern Downtown Office Space",
-            "Ksh.29489.05/month",
-            "Westlands,Nairobi",
+            "Ksh.29,489.05/month",
+            "Westlands, Nairobi",
             "A spacious and modern office in the heart of the business district."
         ),
         Property(
             2,
-            R.drawable.house8, // Placeholder image
+            R.drawable.house8,
             "Charming Retail Storefront",
-            "Ksh.15165.80/month",
+            "Ksh.15,165.80/month",
             "Upper Hill, Nairobi",
             "Perfectly situated for a new business, with high foot traffic."
         ),
         Property(
             3,
-            R.drawable.house9, // Placeholder image
+            R.drawable.house9,
             "Industrial Warehouse",
-            "Ksh.42127.21/month",
-            "Nyali,Mombasa",
+            "Ksh.42,127.21/month",
+            "Nyali, Mombasa",
             "Large warehouse with loading bays and ample parking space."
         ),
         Property(
             4,
-            R.drawable.house10, // Placeholder image
+            R.drawable.house10,
             "Co-working Space",
-            "Ksh.4212.72/desk/month",
-            "Milimani,Nakuru",
+            "Ksh.4,212.72/desk/month",
+            "Milimani, Nakuru",
             "Flexible workspace with all amenities included."
         ),
         Property(
             5,
-            R.drawable.house11, // Placeholder image
+            R.drawable.house11,
             "Executive Suites",
-            "Ksh.37914.49/month",
-            "Elgon View,Eldoret",
+            "Ksh.37,914.49/month",
+            "Elgon View, Eldoret",
             "High-end suites ideal for corporate headquarters."
         )
     )
@@ -115,13 +91,12 @@ fun LeaseScreen(navController: NavController) {
                     ) {
                         Text(
                             text = "PadQuest",
-                            textAlign = TextAlign.Center,
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp,
                             color = Color.White,
                             modifier = Modifier.clickable {
-                                navController.navigate(ROUT_HOME) {
-                                    popUpTo(ROUT_HOME) { inclusive = true }
+                                navController.navigate("home") {
+                                    popUpTo("home") { inclusive = true }
                                 }
                             }
                         )
@@ -133,46 +108,34 @@ fun LeaseScreen(navController: NavController) {
                                 text = "Home",
                                 fontSize = 15.sp,
                                 color = Color.White,
-                                fontWeight = FontWeight.Normal,
-                                modifier = Modifier.clickable { navController.navigate(ROUT_HOME) }
+                                modifier = Modifier.clickable { navController.navigate("home") }
                             )
                             Text(
                                 text = "Buy",
                                 fontSize = 15.sp,
                                 color = Color.White,
-                                fontWeight = FontWeight.Normal,
-                                modifier = Modifier.clickable { navController.navigate(ROUT_BUY) }
+                                modifier = Modifier.clickable { navController.navigate("buy") }
                             )
                             Text(
                                 text = "Rent",
                                 fontSize = 15.sp,
                                 color = Color.White,
-                                fontWeight = FontWeight.Normal,
-                                modifier = Modifier.clickable { navController.navigate(ROUT_RENT) }
+                                modifier = Modifier.clickable { navController.navigate("rent") }
                             )
                             Text(
                                 text = "Lease",
+                                fontSize = 15.sp,
                                 color = Color.White,
-                                fontWeight = FontWeight.Normal,
-                                modifier = Modifier.clickable { navController.navigate(ROUT_LEASE) }
+                                modifier = Modifier.clickable { navController.navigate("lease") }
                             )
                             Text(
                                 text = "Airbnb",
                                 fontSize = 15.sp,
                                 color = Color.White,
-                                fontWeight = FontWeight.Normal,
-                                modifier = Modifier.clickable { navController.navigate(ROUT_AIRBNB) }
-                            )
-                            Text(
-                                text = "List a Property",
-                                fontSize = 15.sp,
-                                color = Color.White,
-                                fontWeight = FontWeight.Normal,
-                                modifier = Modifier.clickable { navController.navigate("listings_screen") }
+                                modifier = Modifier.clickable { navController.navigate("airbnb") }
                             )
 
                         }
-
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Black)
@@ -187,30 +150,32 @@ fun LeaseScreen(navController: NavController) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Enticing text before the cards
+            // Intro text
             item {
                 Text(
-                    text = "Welcome to PadQuest, your ultimate destination for all your real estate needs. Explore our services below to find your perfect home.",
+                    text = "Welcome to PadQuest, your ultimate destination for all your real estate needs. Explore our lease properties below.",
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
-                        .padding(top = 16.dp, bottom = 8.dp)
+                        .padding(vertical = 16.dp)
                         .fillMaxWidth()
                 )
             }
 
-
+            // Lease property cards
+            items(leaseProperties) { property ->
+                PropertyCard(property = property, navController = navController)
+            }
         }
     }
 }
 
-// Updated PropertyCard Composable to accept a NavController
+// -------------------- Property Card --------------------
 @Composable
 fun PropertyCard(property: Property, navController: NavController) {
     Card(
         onClick = {
-            // The onClick now navigates to the DetailsScreen3
-            navController.navigate("lease_details/${property.id}")
+            navController.navigate("leaseDetails/${property.id}")
         },
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.elevatedCardElevation(5.dp)
@@ -225,9 +190,7 @@ fun PropertyCard(property: Property, navController: NavController) {
                 contentScale = ContentScale.Crop
             )
 
-            Column(
-                modifier = Modifier.padding(16.dp)
-            ) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = property.title,
                     style = MaterialTheme.typography.headlineSmall,
@@ -250,25 +213,12 @@ fun PropertyCard(property: Property, navController: NavController) {
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = property.price,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    IconButton(onClick = { /* Handle favorite click */ }) {
-                        Icon(
-                            imageVector = Icons.Default.FavoriteBorder,
-                            contentDescription = "Favorite",
-                            tint = Color.Black
-                        )
-                    }
-                }
+                Text(
+                    text = property.price,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
         }
     }

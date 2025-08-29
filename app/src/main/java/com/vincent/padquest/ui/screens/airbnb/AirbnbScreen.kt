@@ -57,33 +57,34 @@ fun AirbnbScreen(navController: NavController){
         Property(
             1,
             R.drawable.house12, // Placeholder image
-            "Chic Apartment with City Views",
-            "₦25,000/night",
-            "Ikoyi, Nigeria",
-            "A stylish, modern apartment with a stunning view of the Lagos skyline."
+            "Cozy Studio Apartment",
+            "Ksh 15,000 / night",
+            "Westlands, Nairobi",
+            "A fully furnished studio apartment ideal for short stays. Includes Wi-Fi and kitchen."
+
         ),
         Property(
             2,
             R.drawable.house13, // Placeholder image
-            "Cozy Retreat in Nature",
-            "₦15,000/night",
-            "Obudu Cattle Ranch, Nigeria",
-            "Escape the city in this serene and cozy cabin surrounded by lush greenery."
+            "Luxury Condo",
+            "Ksh 25,000 / night",
+            "Kilimani, Nairobi",
+            "Spacious condo with modern amenities, pool access, and city views."
         ),
         Property(
             3,
             R.drawable.house14, // Placeholder image
-            "Spacious Family Villa",
-            "₦45,000/night",
-            "Victoria Island, Nigeria",
-            "A perfect villa for a family getaway, with a private pool and garden."
+            "Comfortable Guesthouse",
+            "Ksh 10,000 / night",
+            "South C, Nairobi",
+            "A comfortable guesthouse for travelers, perfect for families or solo travelers."
         ),
         Property(
             4,
             R.drawable.house15, // Placeholder image
             "Beachfront Bungalow",
-            "₦30,000/night",
-            "Lekki, Nigeria",
+            "Ksh 60,000 / night",
+            "South B, Nairobi",
             "Wake up to the sound of waves in this beautiful beachfront property."
         )
     )
@@ -127,7 +128,7 @@ fun PropertyCard(property: Property, navController: NavController) {
     Card(
         onClick = {
             // The onClick now navigates to the DetailsScreen4
-            navController.navigate("airbnb_details/${property.id}")
+            navController.navigate("airbnbDetails/${property.id}")
         },
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.elevatedCardElevation(5.dp)

@@ -33,21 +33,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import com.vincent.padquest.R
 import com.vincent.padquest.ui.navigation.ROUT_AIRBNB
 import com.vincent.padquest.ui.navigation.ROUT_BUY
 import com.vincent.padquest.ui.navigation.ROUT_HOME
 import com.vincent.padquest.ui.navigation.ROUT_LEASE
 import com.vincent.padquest.ui.navigation.ROUT_RENT
-import com.vincent.padquest.ui.screens.details.DetailsScreen4
-import com.vincent.padquest.ui.screens.details.DetailsScreen5
-import com.vincent.padquest.ui.screens.listedhouses.ListedHousesScreen
-import com.vincent.padquest.ui.screens.listings.ListingsScreen
 import com.vincent.padquest.ui.screens.moving.MovingScreen
 import com.vincent.padquest.ui.screens.airbnb.AirbnbScreen as AirbnbScreenListings
 
@@ -182,13 +176,7 @@ fun HomeScreen(navController: NavController) {
                                 fontWeight = FontWeight.Normal,
                                 modifier = Modifier.clickable { navController.navigate(ROUT_AIRBNB) }
                             )
-                            Text(
-                                text = "List a Property",
-                                fontSize = 15.sp,
-                                color = Color.White,
-                                fontWeight = FontWeight.Normal,
-                                modifier = Modifier.clickable { navController.navigate("listings_screen") }
-                            )
+
 
                         }
 
@@ -340,30 +328,6 @@ fun HomeScreen() {
         // Link the Airbnb card to the functional Airbnb screen
         composable(ROUTE_AIRBNB) {
             AirbnbScreenListings(navController = navController)
-        }
-        // Add the Airbnb property details screen with a navigation argument
-        composable(
-            route = "airbnb_details/{airbnbPropertyId}",
-            arguments = listOf(navArgument("airbnbPropertyId") { type = NavType.IntType })
-        ) { backStackEntry ->
-            val airbnbPropertyId = backStackEntry.arguments?.getInt("airbnbPropertyId") ?: 0
-            DetailsScreen4(airbnbPropertyId = airbnbPropertyId, navController = navController)
-        }
-        // Link the "List a Property" card to the ListingsScreen
-        composable("listings_screen") {
-            ListingsScreen(navController = navController)
-        }
-        // Add the route for the screen that shows the listed houses
-        composable("listed_houses_screen") {
-            ListedHousesScreen(navController = navController)
-        }
-        // Add the route for the details screen for user-listed houses
-        composable(
-            route = "listing_details/{listingId}",
-            arguments = listOf(navArgument("listingId") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val listingId = backStackEntry.arguments?.getString("listingId") ?: ""
-            DetailsScreen5(listingId = listingId, navController = navController)
         }
         // Link the "Moving Services" card to the functional Moving screen
         composable("moving_screen") {
